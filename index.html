@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Juragan Teh Nusantara - POS & Rekap 6 Outlet</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Dynamic Favicon (Locked via JS on load) -->
+    <link id="app-favicon" rel="icon" type="image/svg+xml" href="">
+
+    <style>
+        :root {
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --emerald-deep: #03221a;
+            --emerald-dark: #06372a;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--emerald-deep);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* PATENTED 1-COLOR GOLD LOGO PATTERN BACKGROUND (LOCKED & FIXED) */
+        #patented-gold-bg {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #03221a;
+            background-image:
+                radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 85% 82%, rgba(16, 185, 129, 0.18) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(4, 47, 36, 0.4) 0%, rgba(2, 24, 18, 0.92) 100%);
+        }
+
+        #patented-gold-pattern-layer {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            background-repeat: repeat;
+            background-size: 165px 165px;
+            background-position: center center;
+            opacity: 0.16;
+        }
+
+        .gold-watermark-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .gold-watermark-card::after {
+            content: "";
+            position: absolute;
+            right: -28px;
+            bottom: -28px;
+            width: 150px;
+            height: 150px;
+            background-image: var(--gold-logo-url);
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glass-header {
+            background: rgba(3, 34, 26, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.38);
+        }
+
+        .glass-panel {
+            background: rgba(6, 52, 39, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(4, 39, 29, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.26);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.75);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.18);
+        }
+
+        .glass-input {
+            background: rgba(2, 22, 17, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.42);
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: #facc15;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25);
+            background: rgba(2, 22, 17, 0.95);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa820a 100%);
+            color: #03221a;
+            font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-weight: 700;
+            border: 1px solid rgba(167, 243, 208, 0.3);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .btn-emerald:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(3, 34, 26, 0.6); }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 9999px; }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-refresh { animation: spinSlow 0.65s ease-in-out; }
+        .fade-in { animation: fadeIn 0.22s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="month"]::-webkit-calendar-picker-indicator {
+            filter: invert(82%) sepia(47%) saturate(568%) hue-rotate(358deg) brightness(97%) contrast(92%);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-400 selection:text-emerald-950">
+
+    <!-- 1. PATENTED FIXED BACKGROUND & 1-COLOR GOLD LOGO PATTERN -->
+    <div id="patented-gold-bg"></div>
+    <div id="patented-gold-pattern-layer"></div>
+
+    <!-- 2. TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- 3. UNIVERSAL MODAL OVERLAY -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[90] hidden items-center justify-center p-4">
+        <div id="modal-box" class="glass-panel rounded-2xl max-w-lg w-full p-6 border-2 border-[#d4af37]/60 shadow-2xl fade-in max-h-[90vh] overflow-y-auto"></div>
+    </div>
+
+    <!-- 4. MAIN APPLICATION ROOT -->
+    <div id="app" class="relative z-10 min-h-screen flex flex-col"></div>
+
+    <!-- 5. APPLICATION LOGIC & SUPABASE REAL-TIME SYNC -->
+    <script type="module">
+        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+        // =========================================================================
+        // 0. SUPABASE CONFIGURATION (READY FOR GITHUB PAGES ONLINE)
+        // =========================================================================
+        const SUPABASE_URL = "https://ejspkjoocsfsiiyjxyjn.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_yC-oeXAQBExDgw-vp8TitQ_MFTcf79q";
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // =========================================================================
+        // 1. PATENTED EMBEDDED SVG LOGOS (FULL COLOR & 1-COLOR GOLD MONOCHROME)
+        // =========================================================================
+        function createJuraganLogoSVG(isGoldMonochrome = false) {
+            const c = isGoldMonochrome ? {
+                bgCircle: 'none',
+                outerBorder: '#d4af37',
+                greenRing: '#d4af37',
+                textFill: '#d4af37',
+                batikFill: '#d4af37',
+                shirtFill: 'none',
+                shirtStroke: '#d4af37',
+                apronFill: '#d4af37',
+                skinFill: 'none',
+                skinStroke: '#d4af37',
+                hairFill: '#d4af37',
+                metalFill: 'none',
+                metalStroke: '#d4af37',
+                teaFill: '#d4af37',
+                centerBg: 'none'
+            } : {
+                bgCircle: '#ffffff',
+                outerBorder: '#0b5d38',
+                greenRing: '#0b5d38',
+                textFill: '#0b5d38',
+                batikFill: '#8c3b2b',
+                shirtFill: '#0b5d38',
+                shirtStroke: '#063b22',
+                apronFill: '#8c3b2b',
+                skinFill: '#f9e5d8',
+                skinStroke: '#262626',
+                hairFill: '#2b2b2b',
+                metalFill: '#e2e8f0',
+                metalStroke: '#262626',
+                teaFill: '#e59f52',
+                centerBg: '#ffffff'
+            };
+
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+                <defs>
+                    <path id="textArcTop_${isGoldMonochrome ? 'g' : 'c'}" d="M 62,250 A 188,188 0 1,1 438,250" />
+                    <path id="textArcBottom_${isGoldMonochrome ? 'g' : 'c'}" d="M 442,250 A 192,192 0 1,1 58,250" />
+                    <pattern id="kawung_${isGoldMonochrome ? 'g' : 'c'}" x="0" y="0" width="46" height="46" patternUnits="userSpaceOnUse">
+                        <rect width="46" height="46" fill="${isGoldMonochrome ? 'none' : '#ffffff'}"/>
+                        <g fill="${c.batikFill}" opacity="${isGoldMonochrome ? '0.85' : '0.95'}">
+                            <path d="M 23,2 C 30,10 30,15 23,21 C 16,15 16,10 23,2 Z" />
+                            <path d="M 23,44 C 30,36 30,31 23,25 C 16,31 16,36 23,44 Z" />
+                            <path d="M 2,23 C 10,30 15,30 21,23 C 15,16 10,16 2,23 Z" />
+                            <path d="M 44,23 C 36,30 31,30 25,23 C 31,16 36,16 44,23 Z" />
+                            <circle cx="23" cy="23" r="2.3" fill="${isGoldMonochrome ? '#d4af37' : '#ffffff'}"/>
+                            <circle cx="0" cy="0" r="6" fill="none" stroke="${c.batikFill}" stroke-width="3"/>
+                            <circle cx="46" cy="0" r="6" fill="none" stroke="${c.batikFill}" stroke-width="3"/>
+                            <circle cx="0" cy="46" r="6" fill="none" stroke="${c.batikFill}" stroke-width="3"/>
+                            <circle cx="46" cy="46" r="6" fill="none" stroke="${c.batikFill}" stroke-width="3"/>
+                        </g>
+                    </pattern>
+                    <clipPath id="ringClip_${isGoldMonochrome ? 'g' : 'c'}">
+                        <circle cx="250" cy="250" r="172" />
+                    </clipPath>
+                </defs>
+                ${!isGoldMonochrome ? `<circle cx="250" cy="250" r="244" fill="${c.bgCircle}" stroke="#e2e8f0" stroke-width="3"/>` : `<circle cx="250" cy="250" r="242" fill="none" stroke="#d4af37" stroke-width="4" stroke-opacity="0.6"/>`}
+                <path d="M 55,155 A 216,216 0 0,0 55,345" fill="none" stroke="${c.greenRing}" stroke-width="9" stroke-linecap="round"/>
+                <path d="M 445,155 A 216,216 0 0,1 445,345" fill="none" stroke="${c.greenRing}" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="250" cy="250" r="172" fill="url(#kawung_${isGoldMonochrome ? 'g' : 'c'})" clip-path="url(#ringClip_${isGoldMonochrome ? 'g' : 'c'})"/>
+                <circle cx="250" cy="250" r="172" fill="none" stroke="${c.greenRing}" stroke-width="5"/>
+                <circle cx="250" cy="250" r="126" fill="${c.centerBg}" stroke="${c.greenRing}" stroke-width="14"/>
+                <text fill="${c.textFill}" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-size="52" font-weight="900" letter-spacing="4">
+                    <textPath href="#textArcTop_${isGoldMonochrome ? 'g' : 'c'}" startOffset="50%" text-anchor="middle">JURAGAN TEH</textPath>
+                </text>
+                <g transform="translate(382, 82) rotate(-18)">
+                    <path d="M 0,16 C 6,2 22,0 32,6 C 24,18 12,22 0,16 Z" fill="${c.greenRing}"/>
+                    <path d="M 3,15 Q 16,10 28,7" fill="none" stroke="${isGoldMonochrome ? '#03221a' : '#ffffff'}" stroke-width="1.8" stroke-linecap="round"/>
+                </g>
+                <text fill="${c.textFill}" font-family="'Plus Jakarta Sans', 'Arial Black', sans-serif" font-size="47" font-weight="900" letter-spacing="5">
+                    <textPath href="#textArcBottom_${isGoldMonochrome ? 'g' : 'c'}" startOffset="50%" text-anchor="middle">NUSANTARA</textPath>
+                </text>
+                <g id="tea-master">
+                    <path d="M 245,205 L 210,168 L 194,145 L 214,132 L 235,155 L 265,186 Z" fill="${c.shirtFill}" stroke="${c.shirtStroke}" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M 235,190 C 265,185 318,195 332,235 C 340,265 330,315 310,335 L 222,335 Z" fill="${c.shirtFill}" stroke="${c.shirtStroke}" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M 248,198 L 284,205 L 298,358 L 214,358 L 232,240 Z" fill="${c.apronFill}" stroke="${c.skinStroke}" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M 255,202 C 252,182 268,175 288,188 L 280,206" fill="none" stroke="${c.apronFill}" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M 268,136 C 265,165 270,186 286,192 C 304,196 318,180 322,158 C 325,138 310,124 288,124 C 275,124 270,128 268,136 Z" fill="${c.skinFill}" stroke="${c.skinStroke}" stroke-width="3"/>
+                    <path d="M 320,152 C 327,152 328,165 319,168" fill="${c.skinFill}" stroke="${c.skinStroke}" stroke-width="2.5"/>
+                    <path d="M 268,142 C 266,122 282,112 305,115 C 324,118 332,132 326,152 C 322,144 316,142 312,146 C 308,135 284,132 268,142 Z" fill="${c.hairFill}"/>
+                    <path d="M 274,148 Q 281,144 287,148" fill="none" stroke="${c.skinStroke}" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M 295,151 Q 302,147 308,151" fill="none" stroke="${c.skinStroke}" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M 275,155 Q 281,159 286,155" fill="none" stroke="${c.skinStroke}" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M 295,158 Q 301,162 306,158" fill="none" stroke="${c.skinStroke}" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M 288,156 L 284,167 L 291,169" fill="none" stroke="${c.skinStroke}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 279,174 Q 289,184 301,175" fill="none" stroke="${c.skinStroke}" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="195" cy="120" r="10" fill="${c.skinFill}" stroke="${c.skinStroke}" stroke-width="2.5"/>
+                    <g transform="translate(182, 138) rotate(-28)">
+                        <rect x="-18" y="-22" width="38" height="46" rx="6" fill="${c.metalFill}" stroke="${c.metalStroke}" stroke-width="3"/>
+                        <ellipse cx="1" cy="-22" rx="19" ry="7" fill="${isGoldMonochrome ? 'none' : '#475569'}" stroke="${c.metalStroke}" stroke-width="3"/>
+                        <ellipse cx="1" cy="-21" rx="14" ry="4.5" fill="${c.teaFill}"/>
+                        <path d="M 20,-14 C 31,-14 31,14 20,14" fill="none" stroke="${c.metalStroke}" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                    <path d="M 188,136 C 194,185 190,235 192,285 C 193,308 191,324 192,338" fill="none" stroke="${c.teaFill}" stroke-width="6.5" stroke-linecap="round"/>
+                    <path d="M 192,155 C 196,200 189,255 193,315" fill="none" stroke="${isGoldMonochrome ? '#d4af37' : '#f6ad55'}" stroke-width="2.5" stroke-dasharray="10,6" stroke-linecap="round"/>
+                    <path d="M 305,275 L 252,328 L 228,332" fill="none" stroke="${c.skinFill}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M 305,275 L 252,328 L 228,332" fill="none" stroke="${c.skinStroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="226" cy="332" r="11" fill="${c.skinFill}" stroke="${c.skinStroke}" stroke-width="2.8"/>
+                    <g transform="translate(192, 355)">
+                        <path d="M -24,-12 L -38,-22 L -32,8 L -22,12 Z" fill="${c.metalFill}" stroke="${c.metalStroke}" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M -24,-20 L 22,-20 L 26,30 C 26,35 -28,35 -28,30 Z" fill="${c.metalFill}" stroke="${c.metalStroke}" stroke-width="3" stroke-linejoin="round"/>
+                        <ellipse cx="-1" cy="-20" rx="23" ry="5" fill="${c.metalFill}" stroke="${c.metalStroke}" stroke-width="3"/>
+                        <path d="M 23,-14 C 38,-14 38,18 25,18" fill="none" stroke="${c.metalStroke}" stroke-width="4.5" stroke-linecap="round"/>
+                    </g>
+                </g>
+            </svg>`;
+            return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+        }
+
+        const LOGO_COLOR_URI = createJuraganLogoSVG(false);
+        const LOGO_GOLD_URI = createJuraganLogoSVG(true);
+
+        document.getElementById('app-favicon').href = LOGO_COLOR_URI;
+        const patternLayer = document.getElementById('patented-gold-pattern-layer');
+        if (patternLayer) {
+            patternLayer.style.backgroundImage = `url("${LOGO_GOLD_URI}")`;
+        }
+        document.documentElement.style.setProperty('--gold-logo-url', `url("${LOGO_GOLD_URI}")`);
+
+        // =========================================================================
+        // 2. PATENTED CONSTANTS: 6 OFFICIAL OUTLETS, OWNER PIN & DEFAULT MENU
+        // =========================================================================
+        const OWNER_PIN = '281001';
+
+        const OUTLETS = [
+            { id: 'outlet_1', number: 1, label: '1. Juragan Ngaliyan', shortName: 'Juragan Ngaliyan', area: 'Kec. Ngaliyan, Semarang', icon: 'fa-store', pin: '1221' },
+            { id: 'outlet_2', number: 2, label: '2. Juragan Sampangan', shortName: 'Juragan Sampangan', area: 'Kec. Gajahmungkur, Semarang', icon: 'fa-shop', pin: '1331' },
+            { id: 'outlet_3', number: 3, label: '3. Juragan Banyumanik', shortName: 'Juragan Banyumanik', area: 'Kec. Banyumanik, Semarang', icon: 'fa-mug-hot', pin: '1441' },
+            { id: 'outlet_4', number: 4, label: '4. Juragan Mijen', shortName: 'Juragan Mijen', area: 'Kec. Mijen, Semarang', icon: 'fa-mug-saucer', pin: '1551' },
+            { id: 'outlet_5', number: 5, label: '5. Juragan Baru 1', shortName: 'Juragan Baru 1', area: 'Cabang Ekspansi Baru 1', icon: 'fa-building-flag', pin: '1661' },
+            { id: 'outlet_6', number: 6, label: '6. Juragan Baru 2', shortName: 'Juragan Baru 2', area: 'Cabang Ekspansi Baru 2', icon: 'fa-flag', pin: '1771' }
+        ];
+
+        const DEFAULT_PRODUCTS = [
+            { id: 'prod_1', name: 'Es Teh Nusantara Original', price: 3000, hpp: 1200, category: 'Original' },
+            { id: 'prod_2', name: 'Es Teh Jumbo Kampul', price: 4000, hpp: 1600, category: 'Original' },
+            { id: 'prod_3', name: 'Es Teh Tarik Nusantara', price: 6000, hpp: 2800, category: 'Creamy' },
+            { id: 'prod_4', name: 'Es Lemon Tea Segar', price: 5000, hpp: 2200, category: 'Fruity' },
+            { id: 'prod_5', name: 'Es Lychee Tea Premium', price: 6000, hpp: 2700, category: 'Fruity' },
+            { id: 'prod_6', name: 'Es Matcha Green Tea', price: 8000, hpp: 3800, category: 'Creamy' },
+            { id: 'prod_7', name: 'Es Thai Tea Juragan', price: 7000, hpp: 3200, category: 'Creamy' },
+            { id: 'prod_8', name: 'Teh Krampul Hangat', price: 3500, hpp: 1400, category: 'Hangat' }
+        ];
+
+        const STORAGE_KEYS = {
+            PRODUCTS: 'jt_nusantara_products_v4',
+            SALES: 'jt_nusantara_sales_v4',
+            RECAPS: 'jt_nusantara_recaps_v4',
+            SESSION: 'jt_nusantara_session_v4',
+            LAST_SAVED: 'jt_nusantara_last_saved_v4'
+        };
+
+        // =========================================================================
+        // 3. DATE & CURRENCY FORMATTERS
+        // =========================================================================
+        function getTodayStr() {
+            const now = new Date();
+            const offset = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offset).toISOString().split('T')[0];
+        }
+
+        function getYesterdayStr() {
+            const now = new Date(Date.now() - 86400000);
+            const offset = now.getTimezoneOffset() * 60000;
+            return new Date(now.getTime() - offset).toISOString().split('T')[0];
+        }
+
+        function getCurrentMonthStr() {
+            return getTodayStr().slice(0, 7);
+        }
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function formatFullDateID(dateStr) {
+            if (!dateStr) return '-';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+            return d.toLocaleDateString('id-ID', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+        }
+
+        function formatMonthID(monthStr) {
+            if (!monthStr) return '-';
+            const parts = monthStr.split('-');
+            if (parts.length !== 2) return monthStr;
+            const d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+            return d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+        }
+
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        // =========================================================================
+        // 4. STATE & PERSISTENT LOCAL STORAGE
+        // =========================================================================
+        function loadSavedSession() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SESSION);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        role: parsed.role || null,
+                        activeOutletId: parsed.activeOutletId || 'outlet_1',
+                        showOutletSelector: parsed.role === 'worker' ? Boolean(parsed.showOutletSelector) : false,
+                        ownerTab: parsed.ownerTab || 'rekap_outlet',
+                        detailOutletId: parsed.detailOutletId || 'outlet_1',
+                        detailDate: parsed.detailDate || getTodayStr(),
+                        inputDate: parsed.inputDate || getTodayStr(),
+                        reportDate: parsed.reportDate || getTodayStr(),
+                        reportMonth: parsed.reportMonth || getCurrentMonthStr(),
+                        reportFilterMode: parsed.reportFilterMode || 'date'
+                    };
+                }
+            } catch (e) {}
+            return {
+                role: null,
+                activeOutletId: 'outlet_1',
+                showOutletSelector: false,
+                ownerTab: 'rekap_outlet',
+                detailOutletId: 'outlet_1',
+                detailDate: getTodayStr(),
+                inputDate: getTodayStr(),
+                reportDate: getTodayStr(),
+                reportMonth: getCurrentMonthStr(),
+                reportFilterMode: 'date'
+            };
+        }
+
+        function loadSavedProducts() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed.map(p => ({ ...p, hpp: Number(p.hpp || 0) }));
+                    }
+                }
+            } catch (e) {}
+            return [...DEFAULT_PRODUCTS];
+        }
+
+        function loadSavedSales() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SALES);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        return parsed.map(item =>
+                            item.outletId === 'outlet_4' ? { ...item, outletLabel: '4. Juragan Mijen' } : item
+                        );
+                    }
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        function loadSavedRecaps() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.RECAPS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        return parsed.map(item =>
+                            item.outletId === 'outlet_4' ? { ...item, outletLabel: '4. Juragan Mijen' } : item
+                        );
+                    }
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        const savedSession = loadSavedSession();
+
+        let state = {
+            ...savedSession,
+            products: loadSavedProducts(),
+            sales: loadSavedSales(),
+            recaps: loadSavedRecaps(),
+            searchQuery: '',
+            historyOutletFilter: 'ALL',
+            cloudConnected: false,
+            cloudSyncing: false,
+            lastSavedTime: localStorage.getItem(STORAGE_KEYS.LAST_SAVED) || new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        };
+
+        function getProductHpp(productId, productName) {
+            const byId = state.products.find(p => p.id === productId);
+            if (byId && byId.hpp !== undefined) return Number(byId.hpp) || 0;
+            const byName = state.products.find(p => p.name === productName);
+            if (byName && byName.hpp !== undefined) return Number(byName.hpp) || 0;
+            return 0;
+        }
+
+        function calculateSaleHppTotal(saleObj) {
+            const unitHpp = saleObj.hpp !== undefined && saleObj.hpp !== null
+                ? Number(saleObj.hpp)
+                : getProductHpp(saleObj.productId, saleObj.productName);
+            return unitHpp * Number(saleObj.qty || 0);
+        }
+
+        function saveSessionState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify({
+                    role: state.role,
+                    activeOutletId: state.activeOutletId,
+                    showOutletSelector: state.showOutletSelector,
+                    ownerTab: state.ownerTab,
+                    detailOutletId: state.detailOutletId,
+                    detailDate: state.detailDate,
+                    inputDate: state.inputDate,
+                    reportDate: state.reportDate,
+                    reportMonth: state.reportMonth,
+                    reportFilterMode: state.reportFilterMode
+                }));
+            } catch (e) {}
+        }
+
+        function saveLocalData() {
+            try {
+                const nowTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                state.lastSavedTime = nowTime;
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products));
+                localStorage.setItem(STORAGE_KEYS.SALES, JSON.stringify(state.sales));
+                localStorage.setItem(STORAGE_KEYS.RECAPS, JSON.stringify(state.recaps));
+                localStorage.setItem(STORAGE_KEYS.LAST_SAVED, nowTime);
+                saveSessionState();
+            } catch (e) {}
+        }
+
+        // =========================================================================
+        // 5. SUPABASE REAL-TIME CLOUD SYNC
+        // =========================================================================
+        let realtimeChannel = null;
+        let pollingTimer = null;
+
+        async function fetchAllFromSupabase() {
+            try {
+                const [prodRes, salesRes, recapRes] = await Promise.all([
+                    supabase.from('jt_products').select('*'),
+                    supabase.from('jt_sales').select('*'),
+                    supabase.from('jt_recaps').select('*')
+                ]);
+
+                if (prodRes.error || salesRes.error || recapRes.error) {
+                    console.warn('Supabase read error (pastikan tabel SQL sudah dibuat):', prodRes.error || salesRes.error || recapRes.error);
+                    state.cloudConnected = false;
+                    render();
+                    return;
+                }
+
+                state.cloudConnected = true;
+
+                if (prodRes.data && prodRes.data.length > 0) {
+                    state.products = prodRes.data.map(p => ({
+                        id: p.id,
+                        name: p.name,
+                        price: Number(p.price),
+                        hpp: Number(p.hpp || 0),
+                        category: p.category || 'Lainnya'
+                    }));
+                } else if (state.products.length > 0) {
+                    // Seed default products to Supabase on first run
+                    await supabase.from('jt_products').upsert(state.products);
+                }
+
+                if (salesRes.data) {
+                    state.sales = salesRes.data.map(s => ({
+                        id: s.id,
+                        outletId: s.outletId,
+                        outletLabel: s.outletId === 'outlet_4' ? '4. Juragan Mijen' : s.outletLabel,
+                        productId: s.productId,
+                        productName: s.productName,
+                        price: Number(s.price),
+                        hpp: Number(s.hpp || 0),
+                        qty: Number(s.qty),
+                        total: Number(s.total),
+                        totalHpp: Number(s.totalHpp || 0),
+                        date: s.date,
+                        month: s.month,
+                        time: s.time,
+                        inputBy: s.inputBy,
+                        createdAt: Number(s.createdAt || 0)
+                    })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                }
+
+                if (recapRes.data) {
+                    state.recaps = recapRes.data.map(r => ({
+                        id: r.id,
+                        outletId: r.outletId,
+                        outletLabel: r.outletId === 'outlet_4' ? '4. Juragan Mijen' : r.outletLabel,
+                        date: r.date,
+                        month: r.month,
+                        confirmedUnits: Number(r.confirmedUnits || 0),
+                        confirmedRevenue: Number(r.confirmedRevenue || 0),
+                        actualCash: Number(r.actualCash || 0),
+                        note: r.note || '',
+                        confirmedBy: r.confirmedBy || 'Worker',
+                        updatedAt: Number(r.updatedAt || 0)
+                    }));
+                }
+
+                saveLocalData();
+                render();
+            } catch (err) {
+                console.warn('Supabase offline fallback:', err);
+                state.cloudConnected = false;
+                render();
+            }
+        }
+
+        function startSupabaseRealtime() {
+            if (realtimeChannel) {
+                try {
+                    supabase.removeChannel(realtimeChannel);
+                } catch (e) {}
+                realtimeChannel = null;
+            }
+            if (pollingTimer) {
+                clearInterval(pollingTimer);
+                pollingTimer = null;
+            }
+
+            try {
+                realtimeChannel = supabase
+                    .channel('jt-pos-realtime')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'jt_products' }, () => fetchAllFromSupabase())
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'jt_sales' }, () => fetchAllFromSupabase())
+                    .on('postgres_changes', { event: '*', schema: 'public', table: 'jt_recaps' }, () => fetchAllFromSupabase())
+                    .subscribe((status) => {
+                        if (status === 'SUBSCRIBED') {
+                            state.cloudConnected = true;
+                            render();
+                        }
+                    });
+            } catch (err) {
+                // Restricted environments (like Canvas preview) block raw WebSockets.
+                // Fall back to lightweight HTTP polling so data stays synced without errors.
+                console.warn('WebSocket tidak diizinkan di lingkungan ini, beralih ke mode sinkronisasi HTTP berkala.');
+                pollingTimer = setInterval(() => {
+                    fetchAllFromSupabase();
+                }, 15000);
+            }
+        }
+
+        async function pushProductToCloud(product) {
+            try {
+                state.cloudSyncing = true;
+                const { error } = await supabase.from('jt_products').upsert(product);
+                if (!error) state.cloudConnected = true;
+            } catch (e) { console.warn(e); }
+            finally { state.cloudSyncing = false; }
+        }
+
+        async function deleteProductFromCloud(productId) {
+            try {
+                await supabase.from('jt_products').delete().eq('id', productId);
+            } catch (e) { console.warn(e); }
+        }
+
+        async function pushSaleToCloud(sale) {
+            try {
+                state.cloudSyncing = true;
+                const { error } = await supabase.from('jt_sales').upsert(sale);
+                if (!error) state.cloudConnected = true;
+            } catch (e) { console.warn(e); }
+            finally { state.cloudSyncing = false; }
+        }
+
+        async function deleteSaleFromCloud(saleId) {
+            try {
+                await supabase.from('jt_sales').delete().eq('id', saleId);
+            } catch (e) { console.warn(e); }
+        }
+
+        async function pushRecapToCloud(recap) {
+            try {
+                state.cloudSyncing = true;
+                const { error } = await supabase.from('jt_recaps').upsert(recap);
+                if (!error) state.cloudConnected = true;
+            } catch (e) { console.warn(e); }
+            finally { state.cloudSyncing = false; }
+        }
+
+        // =========================================================================
+        // 6. UI HELPERS: TOAST & MODAL
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-red-900/95 border-red-400 text-red-50'
+                : type === 'warning'
+                    ? 'bg-amber-900/95 border-amber-400 text-amber-50'
+                    : 'bg-emerald-900/95 border-[#d4af37] text-emerald-50';
+            const iconClass = type === 'error'
+                ? 'fa-circle-xmark text-red-300'
+                : type === 'warning'
+                    ? 'fa-triangle-exclamation text-amber-300'
+                    : 'fa-circle-check text-[#f3e5ab]';
+
+            toast.className = `${bgClass} pointer-events-auto border px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-semibold fade-in`;
+            toast.innerHTML = `<i class="fa-solid ${iconClass} text-lg shrink-0"></i><span>${escapeHTML(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        function openModal(htmlContent) {
+            const overlay = document.getElementById('modal-overlay');
+            const box = document.getElementById('modal-box');
+            box.innerHTML = htmlContent;
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        window.closeModal = closeModal;
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay') closeModal();
+        });
+
+        // =========================================================================
+        // 7. ANALYTICS HELPERS (OMZET, HPP, LABA BERSIH)
+        // =========================================================================
+        function getOutletObj(outletId) {
+            return OUTLETS.find(o => o.id === outletId) || OUTLETS[0];
+        }
+
+        function getFilteredSalesForOwner() {
+            return state.sales.filter(s => {
+                if (state.reportFilterMode === 'date') return s.date === state.reportDate;
+                if (state.reportFilterMode === 'month') return (s.date || '').startsWith(state.reportMonth);
+                return true;
+            });
+        }
+
+        function getRecapForOutletDate(outletId, dateStr) {
+            return state.recaps.find(r => r.outletId === outletId && r.date === dateStr) || null;
+        }
+
+        function summarizeSales(salesArr) {
+            const totalUnits = salesArr.reduce((sum, s) => sum + Number(s.qty || 0), 0);
+            const totalRevenue = salesArr.reduce((sum, s) => sum + Number(s.total || 0), 0);
+            const totalHpp = salesArr.reduce((sum, s) => sum + calculateSaleHppTotal(s), 0);
+            const netProfit = totalRevenue - totalHpp;
+            const byProduct = {};
+            salesArr.forEach(s => {
+                const key = s.productName;
+                if (!byProduct[key]) {
+                    byProduct[key] = { name: key, price: Number(s.price), hpp: Number(s.hpp || getProductHpp(s.productId, s.productName)), qty: 0, total: 0, totalHpp: 0, netProfit: 0 };
+                }
+                const sHpp = calculateSaleHppTotal(s);
+                byProduct[key].qty += Number(s.qty || 0);
+                byProduct[key].total += Number(s.total || 0);
+                byProduct[key].totalHpp += sHpp;
+                byProduct[key].netProfit += (Number(s.total || 0) - sHpp);
+            });
+            return {
+                totalUnits,
+                totalRevenue,
+                totalHpp,
+                netProfit,
+                txCount: salesArr.length,
+                productList: Object.values(byProduct).sort((a, b) => b.total - a.total)
+            };
+        }
+
+        // =========================================================================
+        // 8. ACTIONS & EVENT HANDLERS
+        // =========================================================================
+        window.refreshApp = async () => {
+            const icon = document.getElementById('refresh-icon');
+            if (icon) icon.classList.add('spin-refresh');
+            await fetchAllFromSupabase();
+            showToast('Data berhasil disinkronkan dari Supabase!');
+            setTimeout(() => {
+                const ic = document.getElementById('refresh-icon');
+                if (ic) ic.classList.remove('spin-refresh');
+            }, 650);
+        };
+
+        window.openOwnerPinModal = () => {
+            openModal(`
+                <div class="text-center space-y-4">
+                    <img src="${LOGO_COLOR_URI}" alt="Logo" class="w-20 h-20 mx-auto rounded-full border-2 border-[#d4af37] shadow-lg bg-white p-1">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-[#f3e5ab]">Akses Owner</h3>
+                        <p class="text-xs text-emerald-200 mt-1">Masukkan 6 digit PIN Owner untuk membuka seluruh laporan, HPP & Laba Bersih.</p>
+                    </div>
+                    <form onsubmit="window.submitOwnerPin(event)" class="space-y-4">
+                        <input id="owner-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autofocus
+                            class="glass-input w-full text-center text-2xl tracking-[0.6em] font-extrabold rounded-xl py-3 px-4">
+                        <div class="flex gap-2">
+                            <button type="button" onclick="window.closeModal()" class="flex-1 py-2.5 rounded-xl border border-emerald-400/40 text-emerald-100 font-semibold hover:bg-white/10">Batal</button>
+                            <button type="submit" class="flex-1 btn-gold py-2.5 rounded-xl">Masuk Owner</button>
+                        </div>
+                    </form>
+                </div>
+            `);
+            setTimeout(() => document.getElementById('owner-pin-input')?.focus(), 100);
+        };
+
+        window.submitOwnerPin = (e) => {
+            e.preventDefault();
+            const val = (document.getElementById('owner-pin-input')?.value || '').trim();
+            if (val === OWNER_PIN) {
+                state.role = 'owner';
+                state.showOutletSelector = false;
+                saveSessionState();
+                closeModal();
+                showToast('Selamat datang kembali, Owner!');
+                render();
+            } else {
+                showToast('PIN Owner salah! Silakan coba lagi.', 'error');
+            }
+        };
+
+        window.enterWorkerFlow = () => {
+            state.role = 'worker';
+            state.showOutletSelector = true;
+            saveSessionState();
+            render();
+        };
+
+        window.promptOutletPin = (outletId) => {
+            const outlet = getOutletObj(outletId);
+            openModal(`
+                <div class="text-center space-y-4">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-[#d4af37]/20 border border-[#d4af37] flex items-center justify-center text-[#f3e5ab] text-2xl">
+                        <i class="fa-solid ${outlet.icon}"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-extrabold text-[#f3e5ab]">${escapeHTML(outlet.label)}</h3>
+                        <p class="text-xs text-emerald-200 mt-1">Masukkan 4 digit PIN Kasir outlet ini.</p>
+                    </div>
+                    <form onsubmit="window.submitOutletPin(event, '${outlet.id}')" class="space-y-4">
+                        <input id="outlet-pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autofocus
+                            class="glass-input w-full text-center text-2xl tracking-[0.7em] font-extrabold rounded-xl py-3 px-4">
+                        <div class="flex gap-2">
+                            <button type="button" onclick="window.closeModal()" class="flex-1 py-2.5 rounded-xl border border-emerald-400/40 text-emerald-100 font-semibold hover:bg-white/10">Batal</button>
+                            <button type="submit" class="flex-1 btn-emerald py-2.5 rounded-xl">Masuk Outlet</button>
+                        </div>
+                    </form>
+                </div>
+            `);
+            setTimeout(() => document.getElementById('outlet-pin-input')?.focus(), 100);
+        };
+
+        window.submitOutletPin = (e, outletId) => {
+            e.preventDefault();
+            const outlet = getOutletObj(outletId);
+            const val = (document.getElementById('outlet-pin-input')?.value || '').trim();
+            if (val === outlet.pin) {
+                state.activeOutletId = outletId;
+                state.showOutletSelector = false;
+                saveSessionState();
+                closeModal();
+                showToast(`Masuk ke ${outlet.label}`);
+                render();
+            } else {
+                showToast(`PIN untuk ${outlet.shortName} salah!`, 'error');
+            }
+        };
+
+        window.logout = () => {
+            state.role = null;
+            state.showOutletSelector = false;
+            saveSessionState();
+            render();
+        };
+
+        window.setSearchQuery = (val) => {
+            state.searchQuery = val;
+            render();
+            const inp = document.getElementById('product-search-input');
+            if (inp) {
+                inp.focus();
+                inp.setSelectionRange(val.length, val.length);
+            }
+        };
+
+        window.setInputDate = (val) => {
+            state.inputDate = val;
+            saveSessionState();
+            render();
+        };
+
+        window.setOwnerTab = (tab) => {
+            state.ownerTab = tab;
+            saveSessionState();
+            render();
+        };
+
+        window.setReportFilterMode = (mode) => {
+            state.reportFilterMode = mode;
+            saveSessionState();
+            render();
+        };
+
+        window.setReportDate = (val) => {
+            state.reportDate = val;
+            saveSessionState();
+            render();
+        };
+
+        window.setReportMonth = (val) => {
+            state.reportMonth = val;
+            saveSessionState();
+            render();
+        };
+
+        window.setDetailOutlet = (id) => {
+            state.detailOutletId = id;
+            saveSessionState();
+            render();
+        };
+
+        window.setDetailDate = (val) => {
+            state.detailDate = val;
+            saveSessionState();
+            render();
+        };
+
+        window.openQuickOrderModal = (productId) => {
+            const p = state.products.find(x => x.id === productId);
+            if (!p) return;
+            const outlet = getOutletObj(state.activeOutletId);
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">${escapeHTML(outlet.label)}</span>
+                            <h3 class="text-xl font-extrabold text-white mt-0.5">${escapeHTML(p.name)}</h3>
+                            <p class="text-sm font-bold text-[#f3e5ab]">${formatRupiah(p.price)} / cup</p>
+                        </div>
+                        <button onclick="window.closeModal()" class="text-emerald-200 hover:text-white text-lg"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+
+                    <div class="grid grid-cols-5 gap-2">
+                        ${[1, 2, 5, 10, 20].map(n => `
+                            <button type="button" onclick="document.getElementById('order-qty-input').value = ${n}; window.updateOrderPreview(${p.price})"
+                                class="py-2 rounded-xl bg-emerald-900/80 border border-[#d4af37]/50 text-[#f3e5ab] font-bold text-sm hover:bg-[#d4af37] hover:text-emerald-950 transition">
+                                +${n}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <form onsubmit="window.confirmOrder(event, '${p.id}')" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-200 mb-1">Jumlah Unit (Cup)</label>
+                            <input id="order-qty-input" type="number" min="1" value="1" oninput="window.updateOrderPreview(${p.price})"
+                                class="glass-input w-full text-center text-2xl font-extrabold rounded-xl py-2.5 px-3">
+                        </div>
+                        <div class="rounded-xl bg-black/30 border border-[#d4af37]/30 p-3 flex items-center justify-between">
+                            <span class="text-xs text-emerald-200 font-semibold">Subtotal Pembayaran</span>
+                            <span id="order-subtotal-preview" class="text-xl font-extrabold text-[#f3e5ab]">${formatRupiah(p.price)}</span>
+                        </div>
+                        <button type="submit" class="w-full btn-gold py-3 rounded-xl flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-circle"></i> Konfirmasi & Simpan ke Database
+                        </button>
+                    </form>
+                </div>
+            `);
+        };
+
+        window.updateOrderPreview = (price) => {
+            const qty = Math.max(1, Number(document.getElementById('order-qty-input')?.value || 1));
+            const el = document.getElementById('order-subtotal-preview');
+            if (el) el.textContent = formatRupiah(qty * price);
+        };
+
+        window.confirmOrder = async (e, productId) => {
+            e.preventDefault();
+            const p = state.products.find(x => x.id === productId);
+            if (!p) return;
+            const qty = Math.max(1, Number(document.getElementById('order-qty-input')?.value || 1));
+            const outlet = getOutletObj(state.activeOutletId);
+            const hppUnit = Number(p.hpp || 0);
+
+            const sale = {
+                id: 'sale_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                outletId: outlet.id,
+                outletLabel: outlet.label,
+                productId: p.id,
+                productName: p.name,
+                price: Number(p.price),
+                hpp: hppUnit,
+                qty: qty,
+                total: Number(p.price) * qty,
+                totalHpp: hppUnit * qty,
+                date: state.inputDate,
+                month: state.inputDate.slice(0, 7),
+                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                inputBy: state.role === 'owner' ? 'Owner' : outlet.shortName,
+                createdAt: Date.now()
+            };
+
+            state.sales.unshift(sale);
+            saveLocalData();
+            closeModal();
+            showToast(`Tersimpan: ${qty}x ${p.name} (${formatRupiah(sale.total)})`);
+            render();
+            await pushSaleToCloud(sale);
+        };
+
+        window.deleteSale = async (saleId) => {
+            state.sales = state.sales.filter(s => s.id !== saleId);
+            saveLocalData();
+            showToast('Transaksi dihapus dari rekap.', 'warning');
+            render();
+            await deleteSaleFromCloud(saleId);
+        };
+
+        window.openAddProductModal = () => {
+            const isOwner = state.role === 'owner';
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-extrabold text-[#f3e5ab]">Tambah Produk Baru</h3>
+                        <button onclick="window.closeModal()" class="text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <form onsubmit="window.submitNewProduct(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-200 mb-1">Nama Produk</label>
+                            <input id="new-prod-name" type="text" required placeholder="Contoh: Es Teh Tarik Milo" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-emerald-200 mb-1">Harga Jual (Rp)</label>
+                                <input id="new-prod-price" type="number" min="500" required placeholder="5000" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm">
+                            </div>
+                            ${isOwner ? `
+                            <div>
+                                <label class="block text-xs font-semibold text-amber-300 mb-1">HPP / Modal per Cup (Rp)</label>
+                                <input id="new-prod-hpp" type="number" min="0" value="0" placeholder="2000" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm">
+                            </div>
+                            ` : ''}
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-200 mb-1">Kategori</label>
+                            <select id="new-prod-cat" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm">
+                                <option value="Original">Original</option>
+                                <option value="Creamy">Creamy</option>
+                                <option value="Fruity">Fruity</option>
+                                <option value="Hangat">Hangat</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full btn-gold py-2.5 rounded-xl mt-2">Simpan Produk</button>
+                    </form>
+                </div>
+            `);
+        };
+
+        window.submitNewProduct = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('new-prod-name')?.value.trim();
+            const price = Number(document.getElementById('new-prod-price')?.value || 0);
+            const hpp = state.role === 'owner' ? Number(document.getElementById('new-prod-hpp')?.value || 0) : 0;
+            const category = document.getElementById('new-prod-cat')?.value || 'Original';
+            if (!name || price <= 0) return;
+
+            const prod = {
+                id: 'prod_' + Date.now(),
+                name, price, hpp, category
+            };
+            state.products.push(prod);
+            saveLocalData();
+            closeModal();
+            showToast(`Produk "${name}" berhasil ditambahkan.`);
+            render();
+            await pushProductToCloud(prod);
+        };
+
+        window.openEditHppModal = (productId) => {
+            if (state.role !== 'owner') return;
+            const p = state.products.find(x => x.id === productId);
+            if (!p) return;
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-extrabold text-[#f3e5ab]">Atur HPP & Laba Produk</h3>
+                        <button onclick="window.closeModal()" class="text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="p-3 rounded-xl bg-black/30 border border-[#d4af37]/30">
+                        <p class="font-bold text-white">${escapeHTML(p.name)}</p>
+                        <p class="text-xs text-emerald-200">Harga Jual: <strong class="text-[#f3e5ab]">${formatRupiah(p.price)}</strong></p>
+                    </div>
+                    <form onsubmit="window.submitEditHpp(event, '${p.id}')" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-300 mb-1">HPP / Modal per Cup (Rp)</label>
+                            <input id="edit-hpp-input" type="number" min="0" value="${Number(p.hpp || 0)}" required
+                                oninput="const v = Number(this.value||0); document.getElementById('edit-profit-preview').textContent = 'Rp ' + (${p.price} - v).toLocaleString('id-ID');"
+                                class="glass-input w-full rounded-xl py-2.5 px-3 text-lg font-bold">
+                        </div>
+                        <div class="flex justify-between items-center text-sm bg-emerald-950/80 border border-emerald-500/30 rounded-xl p-3">
+                            <span class="text-emerald-200">Estimasi Laba Bersih / Cup:</span>
+                            <span id="edit-profit-preview" class="font-extrabold text-emerald-300">${formatRupiah(p.price - Number(p.hpp || 0))}</span>
+                        </div>
+                        <button type="submit" class="w-full btn-gold py-2.5 rounded-xl">Simpan HPP ke Database</button>
+                    </form>
+                </div>
+            `);
+        };
+
+        window.submitEditHpp = async (e, productId) => {
+            e.preventDefault();
+            const p = state.products.find(x => x.id === productId);
+            if (!p) return;
+            p.hpp = Math.max(0, Number(document.getElementById('edit-hpp-input')?.value || 0));
+            saveLocalData();
+            closeModal();
+            showToast(`HPP ${p.name} diperbarui menjadi ${formatRupiah(p.hpp)}`);
+            render();
+            await pushProductToCloud(p);
+        };
+
+        window.deleteProduct = async (productId) => {
+            const p = state.products.find(x => x.id === productId);
+            if (!p) return;
+            if (!confirm(`Hapus produk "${p.name}" dari daftar menu?`)) return;
+            state.products = state.products.filter(x => x.id !== productId);
+            saveLocalData();
+            showToast(`Produk "${p.name}" dihapus.`, 'warning');
+            render();
+            await deleteProductFromCloud(productId);
+        };
+
+        window.openDailyRecapConfirmModal = (outletId, dateStr) => {
+            const outlet = getOutletObj(outletId);
+            const sales = state.sales.filter(s => s.outletId === outletId && s.date === dateStr);
+            const sum = summarizeSales(sales);
+            const existing = getRecapForOutletDate(outletId, dateStr);
+
+            openModal(`
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-[#f3e5ab]">Konfirmasi Rekap Harian</h3>
+                            <p class="text-xs text-emerald-200">${escapeHTML(outlet.label)} • ${formatFullDateID(dateStr)}</p>
+                        </div>
+                        <button onclick="window.closeModal()" class="text-emerald-200 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <form onsubmit="window.submitDailyRecap(event, '${outletId}', '${dateStr}')" class="space-y-3">
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-emerald-200 mb-1">Total Unit (Cup)</label>
+                                <input id="recap-units" type="number" min="0" value="${existing ? existing.confirmedUnits : sum.totalUnits}" required class="glass-input w-full rounded-xl py-2 px-3 font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-emerald-200 mb-1">Total Pendapatan (Rp)</label>
+                                <input id="recap-rev" type="number" min="0" value="${existing ? existing.confirmedRevenue : sum.totalRevenue}" required class="glass-input w-full rounded-xl py-2 px-3 font-bold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-amber-300 mb-1">Uang Fisik / Kas di Laci (Rp)</label>
+                            <input id="recap-cash" type="number" min="0" value="${existing ? existing.actualCash : sum.totalRevenue}" class="glass-input w-full rounded-xl py-2 px-3 font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-emerald-200 mb-1">Catatan Shift (Opsional)</label>
+                            <textarea id="recap-note" rows="2" placeholder="Contoh: Shift pagi & sore lengkap, uang pas." class="glass-input w-full rounded-xl py-2 px-3 text-sm">${escapeHTML(existing?.note || '')}</textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-gold py-3 rounded-xl flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-database"></i> Konfirmasi & Simpan Rekap ke Database
+                        </button>
+                    </form>
+                </div>
+            `);
+        };
+
+        window.submitDailyRecap = async (e, outletId, dateStr) => {
+            e.preventDefault();
+            const outlet = getOutletObj(outletId);
+            const recap = {
+                id: `${outletId}_${dateStr}`,
+                outletId,
+                outletLabel: outlet.label,
+                date: dateStr,
+                month: dateStr.slice(0, 7),
+                confirmedUnits: Number(document.getElementById('recap-units')?.value || 0),
+                confirmedRevenue: Number(document.getElementById('recap-rev')?.value || 0),
+                actualCash: Number(document.getElementById('recap-cash')?.value || 0),
+                note: (document.getElementById('recap-note')?.value || '').trim(),
+                confirmedBy: state.role === 'owner' ? 'Owner' : outlet.shortName,
+                updatedAt: Date.now()
+            };
+
+            const idx = state.recaps.findIndex(r => r.id === recap.id);
+            if (idx >= 0) state.recaps[idx] = recap;
+            else state.recaps.push(recap);
+
+            saveLocalData();
+            closeModal();
+            showToast(`Rekap harian ${outlet.shortName} berhasil dikonfirmasi ke database!`);
+            render();
+            await pushRecapToCloud(recap);
+        };
+
+        // =========================================================================
+        // 9. RENDER VIEWS
+        // =========================================================================
+        function renderLoginView() {
+            return `
+                <div class="flex-1 flex items-center justify-center p-4 sm:p-6">
+                    <div class="glass-panel gold-watermark-card max-w-md w-full rounded-3xl p-7 sm:p-8 text-center border-2 border-[#d4af37]/60 fade-in">
+                        <div class="relative z-10 space-y-6">
+                            <div>
+                                <img src="${LOGO_COLOR_URI}" alt="Logo Juragan Teh Nusantara"
+                                    class="w-28 h-28 sm:w-32 sm:h-32 mx-auto rounded-full border-4 border-[#d4af37] shadow-2xl bg-white p-1">
+                                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#f3e5ab] tracking-tight mt-4">JURAGAN TEH</h1>
+                                <p class="text-xs font-bold tracking-[0.25em] text-emerald-200 uppercase mt-0.5">NUSANTARA • POS 6 OUTLET</p>
+                            </div>
+
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold ${state.cloudConnected ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'}">
+                                <span class="w-2 h-2 rounded-full ${state.cloudConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}"></span>
+                                ${state.cloudConnected ? 'SUPABASE CLOUD ONLINE • AUTO-SYNC' : 'MODE LOKAL (CEK TABEL SUPABASE)'}
+                            </div>
+
+                            <div class="space-y-3 pt-1">
+                                <button onclick="window.enterWorkerFlow()" class="w-full btn-emerald py-3.5 rounded-2xl flex items-center justify-center gap-3 text-base">
+                                    <i class="fa-solid fa-cash-register"></i> Masuk sebagai Worker (Kasir)
+                                </button>
+                                <button onclick="window.openOwnerPinModal()" class="w-full btn-gold py-3.5 rounded-2xl flex items-center justify-center gap-3 text-base">
+                                    <i class="fa-solid fa-crown"></i> Masuk sebagai Owner (PIN)
+                                </button>
+                            </div>
+
+                            <p class="text-[11px] text-emerald-200/70">
+                                Terintegrasi 6 Outlet Resmi • Rekap & Laba Real-Time
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOutletSelectorView() {
+            return `
+                <div class="flex-1 flex flex-col">
+                    <header class="glass-header sticky top-0 z-30 px-4 py-3">
+                        <div class="max-w-5xl mx-auto flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <img src="${LOGO_COLOR_URI}" alt="Logo" class="w-10 h-10 rounded-full border-2 border-[#d4af37] bg-white p-0.5">
+                                <div>
+                                    <h2 class="font-extrabold text-sm sm:text-base text-[#f3e5ab]">Pilih Tempat / Outlet Worker</h2>
+                                    <p class="text-[11px] text-emerald-200">Masukkan PIN outlet masing-masing</p>
+                                </div>
+                            </div>
+                            <button onclick="window.logout()" class="px-3 py-1.5 rounded-xl bg-red-900/60 border border-red-400/40 text-red-100 text-xs font-bold hover:bg-red-800">
+                                <i class="fa-solid fa-arrow-left mr-1"></i> Kembali
+                            </button>
+                        </div>
+                    </header>
+
+                    <main class="max-w-5xl mx-auto w-full p-4 sm:p-6 fade-in">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${OUTLETS.map(o => `
+                                <button onclick="window.promptOutletPin('${o.id}')" class="glass-card gold-watermark-card rounded-2xl p-5 text-left flex flex-col gap-3">
+                                    <div class="flex items-center justify-between">
+                                        <div class="w-12 h-12 rounded-2xl bg-[#d4af37]/20 border border-[#d4af37]/60 flex items-center justify-center text-[#f3e5ab] text-xl">
+                                            <i class="fa-solid ${o.icon}"></i>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full bg-black/40 border border-[#d4af37]/40 text-[10px] font-bold text-amber-200">
+                                            <i class="fa-solid fa-lock mr-1"></i>PIN
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-extrabold text-white">${escapeHTML(o.label)}</h3>
+                                        <p class="text-xs text-emerald-200/80 mt-0.5">${escapeHTML(o.area)}</p>
+                                    </div>
+                                </button>
+                            `).join('')}
+                        </div>
+                    </main>
+                </div>
+            `;
+        }
+
+        function renderNavbar() {
+            const isOwner = state.role === 'owner';
+            const outlet = getOutletObj(state.activeOutletId);
+            return `
+                <header class="glass-header sticky top-0 z-30 px-4 py-2.5">
+                    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <img src="${LOGO_COLOR_URI}" alt="Logo" class="w-10 h-10 rounded-full border-2 border-[#d4af37] bg-white p-0.5 shrink-0">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h1 class="font-extrabold text-sm sm:text-base text-[#f3e5ab] leading-tight">Juragan Teh Nusantara</h1>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isOwner ? 'bg-[#d4af37] text-emerald-950' : 'bg-emerald-500/30 text-emerald-100 border border-emerald-400/50'}">
+                                        ${isOwner ? 'OWNER' : 'WORKER'}
+                                    </span>
+                                </div>
+                                <p class="text-[11px] text-emerald-200 flex items-center gap-2">
+                                    <span>${isOwner ? 'Kontrol Penuh 6 Outlet & Laba' : escapeHTML(outlet.label)}</span>
+                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold ${state.cloudConnected ? 'text-emerald-300' : 'text-amber-300'}">
+                                        <span class="w-1.5 h-1.5 rounded-full ${state.cloudConnected ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}"></span>
+                                        ${state.cloudConnected ? 'Online' : 'Lokal'}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="window.refreshApp()" title="Refresh & Sinkronisasi Supabase"
+                                class="px-3 py-1.5 rounded-xl bg-emerald-900/80 border border-[#d4af37]/40 text-[#f3e5ab] text-xs font-bold hover:bg-emerald-800 flex items-center gap-1.5">
+                                <i id="refresh-icon" class="fa-solid fa-rotate"></i>
+                                <span class="hidden sm:inline">Refresh</span>
+                            </button>
+                            ${!isOwner ? `
+                                <button onclick="window.enterWorkerFlow()" class="px-3 py-1.5 rounded-xl bg-emerald-900/80 border border-emerald-400/40 text-emerald-100 text-xs font-bold hover:bg-emerald-800">
+                                    <i class="fa-solid fa-store mr-1"></i> Ganti Outlet
+                                </button>
+                            ` : ''}
+                            <button onclick="window.logout()" class="px-3 py-1.5 rounded-xl bg-red-900/70 border border-red-400/40 text-red-100 text-xs font-bold hover:bg-red-800">
+                                <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
+                            </button>
+                        </div>
+                    </div>
+                </header>
+            `;
+        }
+
+        function renderPosSection() {
+            const isOwner = state.role === 'owner';
+            const outlet = getOutletObj(state.activeOutletId);
+            const q = state.searchQuery.trim().toLowerCase();
+            const filteredProducts = state.products.filter(p =>
+                p.name.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q)
+            );
+            const dailySales = state.sales.filter(s => s.outletId === state.activeOutletId && s.date === state.inputDate);
+            const dailySum = summarizeSales(dailySales);
+            const recap = getRecapForOutletDate(state.activeOutletId, state.inputDate);
+
+            return `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 fade-in">
+                    <!-- KIRI: KATALOG & INPUT PRODUK -->
+                    <div class="lg:col-span-7 xl:col-span-8 space-y-4">
+                        <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-day text-[#f3e5ab]"></i>
+                                <div>
+                                    <label class="block text-[10px] uppercase font-bold text-emerald-200">Tanggal Input Penjualan</label>
+                                    <input type="date" value="${state.inputDate}" onchange="window.setInputDate(this.value)"
+                                        class="glass-input rounded-lg px-2.5 py-1 text-sm font-bold mt-0.5">
+                                </div>
+                            </div>
+                            ${isOwner ? `
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs text-emerald-200 font-semibold">Outlet Input:</span>
+                                    <select onchange="state.activeOutletId = this.value; saveSessionState(); render();"
+                                        class="glass-input rounded-lg px-2.5 py-1.5 text-sm font-bold">
+                                        ${OUTLETS.map(o => `<option value="${o.id}" ${o.id === state.activeOutletId ? 'selected' : ''}>${escapeHTML(o.label)}</option>`).join('')}
+                                    </select>
+                                </div>
+                            ` : `<div class="text-xs font-semibold text-amber-200">${formatFullDateID(state.inputDate)}</div>`}
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <div class="relative flex-1">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-[#d4af37]"></i>
+                                <input id="product-search-input" type="text" value="${escapeHTML(state.searchQuery)}"
+                                    oninput="window.setSearchQuery(this.value)"
+                                    placeholder="Cari produk teh..."
+                                    class="glass-input w-full rounded-xl py-2.5 pl-10 pr-4 text-sm">
+                            </div>
+                            <button onclick="window.openAddProductModal()" class="btn-gold px-4 py-2.5 rounded-xl text-sm flex items-center justify-center gap-2 shrink-0">
+                                <i class="fa-solid fa-plus"></i> Tambah Produk
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                            ${filteredProducts.map(p => {
+                                const profitUnit = Number(p.price) - Number(p.hpp || 0);
+                                return `
+                                <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2">
+                                            <span class="px-2 py-0.5 rounded-md bg-emerald-900/90 border border-[#d4af37]/30 text-[10px] font-bold text-amber-200">${escapeHTML(p.category || 'Teh')}</span>
+                                            <button onclick="window.deleteProduct('${p.id}')" title="Hapus Produk" class="text-red-300/70 hover:text-red-400 text-xs">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        <h4 class="font-extrabold text-white mt-2 leading-snug">${escapeHTML(p.name)}</h4>
+                                        <p class="text-lg font-extrabold text-[#f3e5ab] mt-1">${formatRupiah(p.price)}</p>
+                                        ${isOwner ? `
+                                            <div class="mt-1.5 text-[11px] flex items-center justify-between text-emerald-200 bg-black/25 rounded-lg px-2 py-1">
+                                                <span>HPP: ${formatRupiah(p.hpp || 0)}</span>
+                                                <span class="text-emerald-300 font-bold">Laba: ${formatRupiah(profitUnit)}</span>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button onclick="window.openQuickOrderModal('${p.id}')" class="flex-1 btn-emerald py-2 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                                            <i class="fa-solid fa-cart-plus"></i> Input Cup
+                                        </button>
+                                        ${isOwner ? `
+                                            <button onclick="window.openEditHppModal('${p.id}')" class="px-3 py-2 rounded-xl bg-amber-500/20 border border-[#d4af37]/50 text-[#f3e5ab] text-xs font-bold hover:bg-[#d4af37] hover:text-emerald-950">
+                                                HPP
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <!-- KANAN: REKAP HARIAN OUTLET AKTIF -->
+                    <div class="lg:col-span-5 xl:col-span-4 space-y-4">
+                        <div class="glass-panel gold-watermark-card rounded-2xl p-5 border-2 border-[#d4af37]/50 space-y-4">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Rekap Harian Outlet</span>
+                                    <h3 class="text-lg font-extrabold text-white">${escapeHTML(outlet.label)}</h3>
+                                    <p class="text-[11px] text-emerald-200">${formatFullDateID(state.inputDate)}</p>
+                                </div>
+                                ${recap ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/30 border border-emerald-400 text-emerald-100 text-[10px] font-bold"><i class="fa-solid fa-check mr-1"></i>Terkonfirmasi</span>` : ''}
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-xl bg-black/30 border border-[#d4af37]/30 p-3">
+                                    <p class="text-[11px] text-emerald-200">Total Unit</p>
+                                    <p class="text-2xl font-extrabold text-white mt-0.5">${dailySum.totalUnits} <span class="text-xs font-semibold text-amber-300">cup</span></p>
+                                </div>
+                                <div class="rounded-xl bg-black/30 border border-[#d4af37]/30 p-3">
+                                    <p class="text-[11px] text-emerald-200">Total Uang</p>
+                                    <p class="text-lg font-extrabold text-[#f3e5ab] mt-1">${formatRupiah(dailySum.totalRevenue)}</p>
+                                </div>
+                            </div>
+
+                            <button onclick="window.openDailyRecapConfirmModal('${outlet.id}', '${state.inputDate}')" class="w-full btn-gold py-3 rounded-xl text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-database"></i> Konfirmasi & Simpan Rekap ke Database
+                            </button>
+
+                            <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                                <p class="text-xs font-bold text-emerald-200">Riwayat Input Tanggal Ini (${dailySales.length})</p>
+                                ${dailySales.length === 0 ? `
+                                    <div class="text-center py-6 text-xs text-emerald-200/70 border border-dashed border-emerald-500/30 rounded-xl">
+                                        Belum ada transaksi pada tanggal ini.
+                                    </div>
+                                ` : dailySales.map(s => `
+                                    <div class="rounded-xl bg-black/25 border border-[#d4af37]/20 p-2.5 flex items-center justify-between gap-2 text-xs">
+                                        <div class="min-w-0">
+                                            <p class="font-bold text-white truncate">${s.qty}x ${escapeHTML(s.productName)}</p>
+                                            <p class="text-[10px] text-emerald-200/80">${s.time || '-'} • ${formatRupiah(s.total)}</p>
+                                        </div>
+                                        <button onclick="window.deleteSale('${s.id}')" class="text-red-300 hover:text-red-400 px-2 py-1" title="Hapus">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOwnerMultiOutletDashboard() {
+            const filtered = getFilteredSalesForOwner();
+            const totalSum = summarizeSales(filtered);
+            const periodLabel = state.reportFilterMode === 'date'
+                ? formatFullDateID(state.reportDate)
+                : state.reportFilterMode === 'month'
+                    ? formatMonthID(state.reportMonth)
+                    : 'Semua Periode';
+
+            return `
+                <div class="space-y-5 fade-in">
+                    <div class="glass-panel rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-[#f3e5ab]">Ringkasan & Laba Bersih 6 Outlet</h2>
+                            <p class="text-xs text-emerald-200">Periode Aktif: <strong class="text-white">${periodLabel}</strong></p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex bg-black/40 p-1 rounded-xl border border-[#d4af37]/30">
+                                <button onclick="window.setReportFilterMode('date')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.reportFilterMode === 'date' ? 'bg-[#d4af37] text-emerald-950' : 'text-emerald-100'}">Per Tanggal</button>
+                                <button onclick="window.setReportFilterMode('month')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.reportFilterMode === 'month' ? 'bg-[#d4af37] text-emerald-950' : 'text-emerald-100'}">Per Bulan</button>
+                                <button onclick="window.setReportFilterMode('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.reportFilterMode === 'all' ? 'bg-[#d4af37] text-emerald-950' : 'text-emerald-100'}">Semua</button>
+                            </div>
+                            ${state.reportFilterMode === 'date' ? `<input type="date" value="${state.reportDate}" onchange="window.setReportDate(this.value)" class="glass-input rounded-xl px-3 py-1.5 text-xs font-bold">` : ''}
+                            ${state.reportFilterMode === 'month' ? `<input type="month" value="${state.reportMonth}" onchange="window.setReportMonth(this.value)" class="glass-input rounded-xl px-3 py-1.5 text-xs font-bold">` : ''}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="glass-card rounded-2xl p-4">
+                            <p class="text-[11px] font-semibold text-emerald-200">Total Unit Terjual</p>
+                            <p class="text-2xl font-extrabold text-white mt-1">${totalSum.totalUnits} <span class="text-xs text-amber-300">cup</span></p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4">
+                            <p class="text-[11px] font-semibold text-emerald-200">Omzet Kotor</p>
+                            <p class="text-xl font-extrabold text-[#f3e5ab] mt-1">${formatRupiah(totalSum.totalRevenue)}</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4">
+                            <p class="text-[11px] font-semibold text-amber-300">Total Modal / HPP</p>
+                            <p class="text-xl font-extrabold text-amber-200 mt-1">${formatRupiah(totalSum.totalHpp)}</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-4 border-emerald-400/60">
+                            <p class="text-[11px] font-semibold text-emerald-300">Total Laba Bersih</p>
+                            <p class="text-xl font-extrabold text-emerald-300 mt-1">${formatRupiah(totalSum.netProfit)}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        ${OUTLETS.map(o => {
+                            const oSales = filtered.filter(s => s.outletId === o.id);
+                            const oSum = summarizeSales(oSales);
+                            const oRecap = state.reportFilterMode === 'date' ? getRecapForOutletDate(o.id, state.reportDate) : null;
+                            return `
+                                <div class="glass-panel gold-watermark-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <div>
+                                            <h3 class="font-extrabold text-white text-base">${escapeHTML(o.label)}</h3>
+                                            <p class="text-[11px] text-emerald-200">${escapeHTML(o.area)}</p>
+                                        </div>
+                                        ${oRecap ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400 text-[10px] font-bold text-emerald-100">✓ Rekap</span>` : ''}
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-2 text-xs">
+                                        <div class="bg-black/30 rounded-xl p-2.5">
+                                            <span class="text-emerald-200">Unit</span>
+                                            <p class="text-lg font-extrabold text-white">${oSum.totalUnits} cup</p>
+                                        </div>
+                                        <div class="bg-black/30 rounded-xl p-2.5">
+                                            <span class="text-emerald-200">Omzet</span>
+                                            <p class="text-sm font-extrabold text-[#f3e5ab]">${formatRupiah(oSum.totalRevenue)}</p>
+                                        </div>
+                                        <div class="bg-black/30 rounded-xl p-2.5">
+                                            <span class="text-amber-300">HPP</span>
+                                            <p class="text-sm font-bold text-amber-200">${formatRupiah(oSum.totalHpp)}</p>
+                                        </div>
+                                        <div class="bg-emerald-950/80 border border-emerald-500/30 rounded-xl p-2.5">
+                                            <span class="text-emerald-300">Laba Bersih</span>
+                                            <p class="text-sm font-extrabold text-emerald-300">${formatRupiah(oSum.netProfit)}</p>
+                                        </div>
+                                    </div>
+
+                                    <button onclick="window.setDetailOutlet('${o.id}'); window.setOwnerTab('detail_outlet');" class="w-full py-2 rounded-xl bg-black/30 border border-[#d4af37]/40 text-[#f3e5ab] text-xs font-bold hover:bg-[#d4af37] hover:text-emerald-950 transition">
+                                        Lihat Rincian Produk & Laba
+                                    </button>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOwnerDetailRecapTab() {
+            const outlet = getOutletObj(state.detailOutletId);
+            const daySales = state.sales.filter(s => s.outletId === state.detailOutletId && s.date === state.detailDate);
+            const daySum = summarizeSales(daySales);
+            const monthKey = state.detailDate.slice(0, 7);
+            const monthSales = state.sales.filter(s => s.outletId === state.detailOutletId && (s.date || '').startsWith(monthKey));
+            const monthSum = summarizeSales(monthSales);
+
+            return `
+                <div class="space-y-5 fade-in">
+                    <div class="glass-panel rounded-2xl p-4 space-y-3">
+                        <div class="flex flex-wrap gap-2">
+                            ${OUTLETS.map(o => `
+                                <button onclick="window.setDetailOutlet('${o.id}')"
+                                    class="px-3 py-2 rounded-xl text-xs font-bold border transition ${o.id === state.detailOutletId ? 'bg-[#d4af37] text-emerald-950 border-white' : 'bg-black/30 text-emerald-100 border-[#d4af37]/30 hover:border-[#d4af37]'}">
+                                    ${escapeHTML(o.label)}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="date" value="${state.detailDate}" onchange="window.setDetailDate(this.value)" class="glass-input rounded-xl px-3 py-1.5 text-xs font-bold">
+                            <button onclick="window.setDetailDate('${getTodayStr()}')" class="px-3 py-1.5 rounded-xl bg-emerald-900/80 border border-emerald-400/40 text-xs font-bold">Hari Ini</button>
+                            <button onclick="window.setDetailDate('${getYesterdayStr()}')" class="px-3 py-1.5 rounded-xl bg-emerald-900/80 border border-emerald-400/40 text-xs font-bold">Kemarin</button>
+                            <span class="text-xs text-amber-200 font-semibold ml-1">${formatFullDateID(state.detailDate)}</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="glass-card rounded-2xl p-5 space-y-2 border-[#d4af37]/50">
+                            <p class="text-xs font-bold uppercase text-amber-300">Laba Bersih Harian (${escapeHTML(outlet.shortName)})</p>
+                            <p class="text-3xl font-extrabold text-emerald-300">${formatRupiah(daySum.netProfit)}</p>
+                            <p class="text-xs text-emerald-200">Omzet: ${formatRupiah(daySum.totalRevenue)} • HPP: ${formatRupiah(daySum.totalHpp)} • ${daySum.totalUnits} cup</p>
+                        </div>
+                        <div class="glass-card rounded-2xl p-5 space-y-2 border-emerald-400/50">
+                            <p class="text-xs font-bold uppercase text-emerald-300">Laba Bersih Bulanan (${formatMonthID(monthKey)})</p>
+                            <p class="text-3xl font-extrabold text-[#f3e5ab]">${formatRupiah(monthSum.netProfit)}</p>
+                            <p class="text-xs text-emerald-200">Omzet: ${formatRupiah(monthSum.totalRevenue)} • HPP: ${formatRupiah(monthSum.totalHpp)} • ${monthSum.totalUnits} cup</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5 overflow-x-auto">
+                        <h3 class="font-extrabold text-[#f3e5ab] mb-3">Rincian Penjualan & Laba Per Produk (${formatFullDateID(state.detailDate)})</h3>
+                        <table class="w-full text-left text-xs min-w-[560px]">
+                            <thead>
+                                <tr class="border-b border-[#d4af37]/30 text-amber-200 uppercase">
+                                    <th class="py-2 pr-3">Produk</th>
+                                    <th class="py-2 px-2 text-right">Qty</th>
+                                    <th class="py-2 px-2 text-right">Omzet</th>
+                                    <th class="py-2 px-2 text-right">HPP Total</th>
+                                    <th class="py-2 pl-2 text-right">Laba Bersih</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-emerald-800/60">
+                                ${daySum.productList.length === 0 ? `
+                                    <tr><td colspan="5" class="py-6 text-center text-emerald-200/70">Belum ada penjualan pada tanggal ini.</td></tr>
+                                ` : daySum.productList.map(p => `
+                                    <tr>
+                                        <td class="py-2.5 pr-3 font-bold text-white">${escapeHTML(p.name)}</td>
+                                        <td class="py-2.5 px-2 text-right font-semibold">${p.qty} cup</td>
+                                        <td class="py-2.5 px-2 text-right text-[#f3e5ab] font-bold">${formatRupiah(p.total)}</td>
+                                        <td class="py-2.5 px-2 text-right text-amber-200">${formatRupiah(p.totalHpp)}</td>
+                                        <td class="py-2.5 pl-2 text-right text-emerald-300 font-extrabold">${formatRupiah(p.netProfit)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderOwnerView() {
+            return `
+                <div class="flex-1 flex flex-col">
+                    ${renderNavbar()}
+                    <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 space-y-5 flex-1">
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="window.setOwnerTab('rekap_outlet')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.ownerTab === 'rekap_outlet' ? 'btn-gold' : 'glass-card text-emerald-100'}">
+                                <i class="fa-solid fa-chart-pie mr-1.5"></i> Ringkasan & Laba 6 Outlet
+                            </button>
+                            <button onclick="window.setOwnerTab('detail_outlet')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.ownerTab === 'detail_outlet' ? 'btn-gold' : 'glass-card text-emerald-100'}">
+                                <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i> Rekap Per-Outlet & Laba
+                            </button>
+                            <button onclick="window.setOwnerTab('kasir')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${state.ownerTab === 'kasir' ? 'btn-gold' : 'glass-card text-emerald-100'}">
+                                <i class="fa-solid fa-cash-register mr-1.5"></i> Input Produk & Atur HPP
+                            </button>
+                        </div>
+                        ${state.ownerTab === 'rekap_outlet' ? renderOwnerMultiOutletDashboard()
+                            : state.ownerTab === 'detail_outlet' ? renderOwnerDetailRecapTab()
+                            : renderPosSection()}
+                    </main>
+                </div>
+            `;
+        }
+
+        function render() {
+            const root = document.getElementById('app');
+            if (!root) return;
+            if (!state.role) {
+                root.innerHTML = renderLoginView();
+            } else if (state.role === 'worker' && state.showOutletSelector) {
+                root.innerHTML = renderOutletSelectorView();
+            } else if (state.role === 'worker') {
+                root.innerHTML = `
+                    <div class="flex-1 flex flex-col">
+                        ${renderNavbar()}
+                        <main class="max-w-7xl mx-auto w-full p-4 sm:p-6 flex-1">
+                            ${renderPosSection()}
+                        </main>
+                    </div>
+                `;
+            } else {
+                root.innerHTML = renderOwnerView();
+            }
+        }
+
+        // BOOTSTRAP
+        render();
+        fetchAllFromSupabase();
+        startSupabaseRealtime();
+    </script>
+</body>
+</html>
